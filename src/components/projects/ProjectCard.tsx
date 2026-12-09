@@ -60,29 +60,47 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
         </div>
 
         {/* Card Action Row */}
-        <div className="flex items-center justify-between gap-3 pt-2">
+        <div className="flex items-center justify-between gap-2 pt-2">
           {project.links.github ? (
             <a
               href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-lg border border-[var(--border-color)] text-[var(--text-color)] hover:bg-[var(--pill-bg)] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg border border-[var(--border-color)] text-[var(--text-color)] hover:bg-[var(--pill-bg)] hover:border-[var(--text-color)] text-[11px] font-mono font-semibold uppercase tracking-wider transition-colors shrink-0"
               title="GitHub Repository"
               aria-label={`GitHub Repository for ${project.title}`}
             >
-              <Github className="w-4 h-4" />
+              <Github className="w-3.5 h-3.5" />
+              <span>CODE</span>
             </a>
           ) : (
-            <div className="p-2.5 rounded-lg border border-[var(--border-color)]/50 text-[var(--text-gray-color)] opacity-40">
+            <div
+              className="p-2.5 rounded-lg border border-[var(--border-color)]/50 text-[var(--text-gray-color)] opacity-40 shrink-0"
+              title="Private Enterprise Repository"
+            >
               <Terminal className="w-4 h-4" />
             </div>
           )}
 
+          {project.links.liveDemo && (
+            <a
+              href={project.links.liveDemo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-2.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 text-[11px] font-mono font-semibold uppercase tracking-wider transition-colors shrink-0"
+              title="Live Deployment"
+              aria-label={`Live Demo for ${project.title}`}
+            >
+              <span>LIVE</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          )}
+
           <button
             onClick={() => onOpenCaseStudy(project)}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[var(--text-color)] text-[var(--text-color)] hover:bg-[var(--text-color)] hover:text-[var(--bg-color)] text-xs font-mono font-semibold tracking-wider transition-all"
+            className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-[var(--text-color)] text-[var(--text-color)] hover:bg-[var(--text-color)] hover:text-[var(--bg-color)] text-xs font-mono font-semibold tracking-wider transition-all"
           >
-            <span>DEEP CASE STUDY</span>
+            <span>CASE STUDY</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>

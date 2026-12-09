@@ -817,6 +817,7 @@ export const projects: Project[] = [
       ]
     },
     links: {
+      github: 'https://github.com/Keshavgg/plan4u',
       statusNote: 'Functional backend service with comprehensive cURL collection and geolocation test suites.'
     },
     tags: ['Python', 'FastAPI', 'Geolocation', 'Travel Tech', 'Algorithms', 'REST API']
@@ -1645,5 +1646,140 @@ export const projects: Project[] = [
       statusNote: 'Packaged desktop productivity application exploring local AI automation and tool orchestration.'
     },
     tags: ['Electron', 'Node.js', 'LLMLingua', 'Browser Automation', 'Desktop AI', 'Experimental']
+  },
+  {
+    id: 'aethergrid-oss-pr550',
+    slug: 'aethergrid-oss-pr550',
+    title: 'AetherGrid — Distributed AI Workload Orchestration (OSS PR #550)',
+    subtitle: 'Merged Open-Source Distributed Systems Fix · RecoverOfflineNodeService & Event Sourcing',
+    category: 'Backend & Cloud',
+    tier: 'Production / Deployed',
+    featured: true,
+    featuredRank: 2,
+    highlightMetric: 'Merged PR #550 · ADR 0031 Event-Driven Recovery',
+    summary: 'Contributed a merged open-source production fix (PR #550) to AetherGrid, a distributed AI workload orchestration engine. Resolved missing JobCancelled domain event emission in RecoverOfflineNodeService during offline-worker lease recovery, restoring strict event-log parity with ADR 0031.',
+    problem: 'When a worker node went offline with an active leased job, RecoverOfflineNodeService transitioned the job state to cancelled without emitting the corresponding JobCancelled domain event, breaking downstream audit trails, metrics projections, and webhook subscribers.',
+    solution: 'Audited ADR 0031 and the job lifecycle state machine, updated RecoverOfflineNodeService to emit JobCancelled domain events atomically upon stale-lease cancellation, and verified deterministic state recovery across unit and integration test suites.',
+    architecture: {
+      overview: 'Event-sourced distributed scheduler coordinating AI jobs across worker nodes via time-bound leases, tenant isolation, and automated offline-node recovery.',
+      diagramType: 'generic',
+      components: [
+        { name: 'RecoverOfflineNodeService', role: 'Detects expired worker heartbeats/leases and cancels orphaned jobs', technologies: 'Distributed Leases, Domain Events' },
+        { name: 'JobLifecycle Event Bus (ADR 0031)', role: 'Guarantees every state transition emits an auditable domain event', technologies: 'Event Sourcing, State Machine' },
+        { name: 'Tenant-Isolated Worker Scheduler', role: 'Dispatches AI workloads across distributed worker pools', technologies: 'Concurrency Control, Lease Recovery' }
+      ],
+      dataFlow: [
+        '1. Worker node heartbeat expires beyond lease TTL while executing an active AI job.',
+        '2. RecoverOfflineNodeService sweeps stale leases and transitions orphaned jobs to Cancelled.',
+        '3. PR #550 emits the JobCancelled event per ADR 0031 so projections and listeners stay consistent.'
+      ]
+    },
+    techBreakdown: [
+      {
+        category: 'Distributed Systems & Reliability',
+        items: [
+          { name: 'Lease-Based Recovery', purpose: 'Safely reclaim jobs from crashed or partitioned worker nodes', advantage: 'Prevents zombie workloads and split-brain execution' },
+          { name: 'ADR 0031 Event Parity', purpose: 'Emit JobCancelled alongside state transitions', advantage: '100% auditability and downstream subscriber consistency' }
+        ]
+      }
+    ],
+    challenges: [
+      {
+        challenge: 'Silent State Divergence on Worker Crash',
+        context: 'Direct state mutation in recovery paths bypassed the normal cancellation event emitter.',
+        resolution: 'Aligned RecoverOfflineNodeService with ADR 0031 by emitting JobCancelled events during offline node sweeps.'
+      }
+    ],
+    decisions: [
+      {
+        choice: 'Emit JobCancelled directly in RecoverOfflineNodeService instead of a background reconciliation job',
+        rationale: 'Keeps state mutation and event emission cohesive and avoids eventual-consistency lag in dashboards.',
+        tradeOff: 'Requires recovery service tests to assert both state and emitted domain events.'
+      }
+    ],
+    learnings: [
+      'Recovery paths in distributed orchestrators must obey the exact same domain event invariants as happy-path APIs.'
+    ],
+    improvements: {
+      implemented: [
+        'Merged PR #550 into wycliffRotich-dev/aethergrid main branch',
+        'Full ADR 0031 JobCancelled event emission in RecoverOfflineNodeService'
+      ],
+      proposed: [
+        'Idempotent dead-letter replay for failed webhook consumers'
+      ]
+    },
+    links: {
+      github: 'https://github.com/wycliffRotich-dev/aethergrid/pull/550',
+      liveDemo: 'https://aethergrid.co.ke/',
+      statusNote: 'Merged Open-Source Pull Request (#550) in AetherGrid main.'
+    },
+    tags: ['Open Source', 'Distributed Systems', 'Event Sourcing', 'ADR 0031', 'AI Orchestration', 'PR #550']
+  },
+  {
+    id: 'buildemics-student-directory',
+    slug: 'buildemics-student-directory',
+    title: 'Buildemics — Full-Stack Student Directory & Portal',
+    subtitle: 'Deployed Next.js / React Full-Stack Directory with Live Production Hosting on Vercel',
+    category: 'Full-Stack',
+    tier: 'Production / Deployed',
+    featured: false,
+    highlightMetric: 'Live on Vercel · Full-Stack Directory',
+    summary: 'Built and deployed a responsive full-stack student directory platform enabling structured profile browsing, search, and clean UI workflows in production.',
+    problem: 'Academic cohorts often lack a fast, searchable, and mobile-friendly directory for discovering peers, skills, and project portfolios.',
+    solution: 'Engineered a clean full-stack web application deployed on Vercel with fast client/server rendering and structured directory filtering.',
+    architecture: {
+      overview: 'Modern full-stack web application deployed to Vercel edge network.',
+      diagramType: 'generic',
+      components: [
+        { name: 'Frontend Directory UI', role: 'Responsive search, filtering, and profile cards', technologies: 'React, TypeScript, Tailwind CSS' },
+        { name: 'Vercel Production Runtime', role: 'Zero-downtime global CDN and serverless hosting', technologies: 'Vercel' }
+      ],
+      dataFlow: [
+        '1. User opens app-keshavgg.vercel.app and filters directory entries.',
+        '2. UI renders structured student profiles with instant client-side filtering.'
+      ]
+    },
+    techBreakdown: [
+      {
+        category: 'Web & Deployment',
+        items: [
+          { name: 'TypeScript & React', purpose: 'Type-safe component architecture', advantage: 'Predictable UI state and fast iteration' },
+          { name: 'Vercel', purpose: 'Automated production deployment', advantage: 'Global edge caching and instant HTTPS' }
+        ]
+      }
+    ],
+    challenges: [
+      {
+        challenge: 'Fast Filtering Across Student Records',
+        context: 'Users expect instant search feedback across names, skills, and cohorts.',
+        resolution: 'Implemented responsive client-side filtering with clean card layouts.'
+      }
+    ],
+    decisions: [
+      {
+        choice: 'Vercel edge deployment',
+        rationale: 'Zero-config CI/CD directly from GitHub.',
+        tradeOff: 'Tied to Vercel serverless limits for heavy backend jobs.'
+      }
+    ],
+    learnings: [
+      'Clean typography and fast search UX make directory apps immediately useful.'
+    ],
+    improvements: {
+      implemented: [
+        'Live production deployment at app-keshavgg.vercel.app',
+        'Public source repository on GitHub'
+      ],
+      proposed: [
+        'Role-based admin editing and CSV batch import'
+      ]
+    },
+    links: {
+      github: 'https://github.com/Keshavgg/buildemics-student-directory',
+      liveDemo: 'https://app-keshavgg.vercel.app',
+      statusNote: 'Live production deployment on Vercel.'
+    },
+    tags: ['TypeScript', 'React', 'Full-Stack', 'Vercel', 'UI/UX']
   }
 ];

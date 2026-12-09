@@ -68,11 +68,11 @@ export const About: React.FC = () => {
             </p>
 
             <p className="text-[var(--text-gray-color)]">
-              At <strong className="text-[var(--text-color)]">Atlys</strong>, I built Gym-World: a simulation environment for testing conversational voice AI agents via automated agent-to-agent phone calls. I developed a Python bidirectional audio bridge to coordinate simulated calls, integrated ElevenLabs with Twilio Media Streams, verified HMAC signatures, and broadcast live transcripts using Server-Sent Events (SSE).
+              At <strong className="text-[var(--text-color)]">Atlys</strong>, I built Gym-World: a simulation environment for testing conversational voice AI agents powering the <strong className="text-[var(--text-color)]">Atlys App</strong> via automated agent-to-agent phone calls. I developed a Python bidirectional audio bridge to coordinate simulated calls, integrated ElevenLabs with Twilio Media Streams, verified HMAC signatures, and broadcast live transcripts using Server-Sent Events (SSE).
             </p>
 
             <p className="text-[var(--text-gray-color)]">
-              At <strong className="text-[var(--text-color)]">NPST</strong>, I engineered a RAG customer support chatbot handling 5,000+ daily interactions across Java Spring Boot microservices, lifting automated query resolution by 65% while enforcing anti-hallucination guardrails.
+              At <strong className="text-[var(--text-color)]">NPST</strong>, I engineered a RAG customer support chatbot for the <strong className="text-[var(--text-color)]">TimePay</strong> banking app handling 5,000+ daily interactions across Java Spring Boot microservices, lifting automated query resolution by 65% while enforcing anti-hallucination guardrails.
             </p>
 
             {/* Core Tenets Strip */}
@@ -145,6 +145,18 @@ export const About: React.FC = () => {
                 <div className="py-2.5 flex items-center justify-between">
                   <span className="text-[var(--text-gray-color)]">PRIMARY LOCATIONS</span>
                   <span className="text-[var(--text-color)]">New Delhi / Bengaluru / Remote</span>
+                </div>
+
+                <div className="py-2.5 flex items-center justify-between">
+                  <span className="text-[var(--text-gray-color)]">OPEN SOURCE</span>
+                  <a
+                    href="https://github.com/wycliffRotich-dev/aethergrid/pull/550"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+                  >
+                    AetherGrid PR #550 (Merged) ↗
+                  </a>
                 </div>
 
                 <div className="py-2.5 flex items-center justify-between">

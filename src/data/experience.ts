@@ -42,14 +42,14 @@ export const experiences: ExperienceItem[] = [
   {
     id: 'atlys-2026',
     company: 'Atlys',
-    role: 'AI Software Engineer Intern – Gym-World',
+    role: 'AI Software Engineer Intern – Atlys App & Gym-World',
     location: 'Delhi, India',
     duration: '50-Day Intensive Internship',
     period: 'Sep 2026 — Nov 2, 2026',
     type: 'Enterprise',
     isVerified: true,
     verificationBadge: 'Verified Internship (Voice AI Agent Simulation)',
-    summary: 'Built Gym-World, an end-to-end simulation environment for testing conversational voice AI agents through automated agent-to-agent phone calls, full-duplex audio bridges, and real-time streaming.',
+    summary: 'Built Gym-World, an end-to-end simulation environment for testing conversational voice AI agents powering the Atlys App through automated agent-to-agent phone calls, full-duplex audio bridges, and real-time streaming.',
     responsibilities: [
       'Built Gym-World, a simulation environment for testing conversational voice AI agents through automated agent-to-agent phone calls.',
       'Implemented a Python bidirectional audio bridge to coordinate simulated calls, manage active speakers, and stream audio between agents with low latency.',
@@ -87,9 +87,9 @@ export const experiences: ExperienceItem[] = [
     type: 'Enterprise',
     isVerified: true,
     verificationBadge: 'Verified Internship (NPST Digital Payments)',
-    summary: 'Engineered conversational AI infrastructure, semantic embeddings RAG systems, and Java Spring Boot microservices supporting 5,000+ daily banking customer interactions.',
+    summary: 'Engineered conversational AI infrastructure, semantic embeddings RAG systems, and Java Spring Boot microservices for NPST’s TimePay banking app, supporting 5,000+ daily customer interactions.',
     responsibilities: [
-      'Developed a RAG-based customer support chatbot using NLP and semantic embeddings to handle banking support queries, increasing automated query resolution by 65%.',
+      'Developed a RAG-based customer support chatbot for the TimePay banking platform using NLP and semantic embeddings, increasing automated query resolution by 65%.',
       'Built backend microservices using Java and Spring Boot to support 5,000+ daily interactions and developed prompt-evaluation workflows to assess answer accuracy.',
       'Constructed prompt templates and validation guardrails to prevent hallucination of non-existent transaction charges or inaccurate banking guidelines.',
       'Optimized database queries and Hibernate/JPA entity relationships on MySQL, reducing query execution latency across support endpoints.',

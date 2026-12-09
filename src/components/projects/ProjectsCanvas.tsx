@@ -135,6 +135,18 @@ export const ProjectsCanvas: React.FC<ProjectsCanvasProps> = ({
                 <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
               </a>
             )}
+
+            {project.links.liveDemo && (
+              <a
+                href={project.links.liveDemo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs uppercase tracking-wider font-semibold hover:bg-emerald-500/20 transition-colors"
+              >
+                <span>LIVE DEMO</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
           </div>
         </div>
 
