@@ -11,7 +11,7 @@ interface ProjectGridProps {
 }
 
 export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects, onOpenCaseStudy }) => {
-  const [viewMode, setViewMode] = useState<'canvas' | 'grid'>('canvas');
+  const [viewMode, setViewMode] = useState<'canvas' | 'grid'>('grid');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedTier, setSelectedTier] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -42,18 +42,24 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects, onOpenCaseSt
   ];
 
   const filteredProjects = useMemo(() => {
-    return projects.filter((p) => {
-      const matchCategory = selectedCategory === 'All' || p.category === selectedCategory;
-      const matchTier = selectedTier === 'All' || p.tier === selectedTier;
-      const matchSearch =
-        searchQuery === '' ||
-        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
+    return projects
+      .filter((p) => {
+        const matchCategory = selectedCategory === 'All' || p.category === selectedCategory;
+        const matchTier = selectedTier === 'All' || p.tier === selectedTier;
+        const matchSearch =
+          searchQuery === '' ||
+          p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
 
-      return matchCategory && matchTier && matchSearch;
-    });
+        return matchCategory && matchTier && matchSearch;
+      })
+      .sort((a, b) => {
+        if (a.featured && !b.featured) return -1;
+        if (!a.featured && b.featured) return 1;
+        return (a.featuredRank || 99) - (b.featuredRank || 99);
+      });
   }, [projects, selectedCategory, selectedTier, searchQuery]);
 
   const inventoryUrl = getAssetUrl('/PROJECT_INVENTORY.md');
