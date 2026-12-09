@@ -9,13 +9,26 @@ interface ProjectCardProps {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStudy }) => {
   return (
-    <div className="group relative flex flex-col justify-between p-6 sm:p-7 rounded-xl bg-[var(--card-bg)] border border-[var(--border-color)] hover:border-[var(--text-color)] transition-all duration-300 shadow-sm">
+    <div
+      className={`group relative flex flex-col justify-between p-6 sm:p-7 rounded-xl bg-[var(--card-bg)] border transition-all duration-300 shadow-sm hover:-translate-y-1 hover:shadow-lg ${
+        project.featured
+          ? 'border-[var(--text-color)]/30 hover:border-[var(--text-color)]'
+          : 'border-[var(--border-color)] hover:border-[var(--text-color)]'
+      }`}
+    >
       <div>
         {/* Badges Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4 font-mono text-[10px] uppercase tracking-wider">
-          <span className="text-[var(--text-gray-color)] px-2.5 py-1 rounded-full border border-[var(--border-color)] bg-[var(--pill-bg)]">
-            {project.category}
-          </span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-[var(--text-gray-color)] px-2.5 py-1 rounded-full border border-[var(--border-color)] bg-[var(--pill-bg)]">
+              {project.category}
+            </span>
+            {project.featured && (
+              <span className="px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold">
+                ★ FEATURED
+              </span>
+            )}
+          </div>
           <span className="text-emerald-600 dark:text-emerald-400 font-semibold px-2 py-0.5 rounded border border-emerald-500/20 bg-emerald-500/5">
             {project.tier}
           </span>

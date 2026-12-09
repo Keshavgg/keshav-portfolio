@@ -14,6 +14,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects, onOpenCaseSt
   const [viewMode, setViewMode] = useState<'canvas' | 'grid'>('grid');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedTier, setSelectedTier] = useState<string>('All');
+  const [featuredOnly, setFeaturedOnly] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   // Top featured projects for Canvas
@@ -44,6 +45,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects, onOpenCaseSt
   const filteredProjects = useMemo(() => {
     return projects
       .filter((p) => {
+        const matchFeatured = !featuredOnly || p.featured;
         const matchCategory = selectedCategory === 'All' || p.category === selectedCategory;
         const matchTier = selectedTier === 'All' || p.tier === selectedTier;
         const matchSearch =
@@ -53,14 +55,14 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects, onOpenCaseSt
           p.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
           p.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
 
-        return matchCategory && matchTier && matchSearch;
+        return matchFeatured && matchCategory && matchTier && matchSearch;
       })
       .sort((a, b) => {
         if (a.featured && !b.featured) return -1;
         if (!a.featured && b.featured) return 1;
         return (a.featuredRank || 99) - (b.featuredRank || 99);
       });
-  }, [projects, selectedCategory, selectedTier, searchQuery]);
+  }, [projects, featuredOnly, selectedCategory, selectedTier, searchQuery]);
 
   const inventoryUrl = getAssetUrl('/PROJECT_INVENTORY.md');
 
@@ -172,6 +174,16 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects, onOpenCaseSt
 
               {/* Bottom Row: Category Pills */}
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+                <button
+                  onClick={() => setFeaturedOnly((prev) => !prev)}
+                  className={`px-3 py-1 rounded text-xs font-mono whitespace-nowrap transition-all ${
+                    featuredOnly
+                      ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/40 font-semibold'
+                      : 'bg-[var(--bg-color)] text-[var(--text-gray-color)] hover:text-[var(--text-color)] border border-[var(--border-color)]'
+                  }`}
+                >
+                  ★ Featured ({featuredProjects.length})
+                </button>
                 {categories.map((cat) => {
                   const isActive = selectedCategory === cat;
                   return (

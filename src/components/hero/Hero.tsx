@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowUpRight, ArrowDown, FileText, Briefcase } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, FileText, Briefcase, Github } from 'lucide-react';
 import gsap from 'gsap';
 import { profile } from '../../data/profile';
 import { SceneContainer } from '../three/SceneContainer';
@@ -201,12 +201,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRecruiterView, animTriggered }
             </p>
 
             <p className="hero-anim-item opacity-0 font-mono text-xs leading-relaxed text-[var(--text-gray-color)] max-w-2xl">
-              Proven track record across <strong className="text-[var(--text-color)] font-semibold">Visa</strong> (Special Projects Group), <strong className="text-[var(--text-color)] font-semibold">Atlys</strong> (Gym-World Voice AI), and <strong className="text-[var(--text-color)] font-semibold">NPST</strong> (Generative AI Banking Systems). Backed by 500+ LeetCode algorithmic solutions.
+              Proven track record across <strong className="text-[var(--text-color)] font-semibold">Visa</strong> (Special Projects Group), <strong className="text-[var(--text-color)] font-semibold">Atlys</strong> (Atlys App & Gym-World Voice AI), and <strong className="text-[var(--text-color)] font-semibold">NPST</strong> (TimePay Banking RAG). Merged open-source contributor to <strong className="text-[var(--text-color)] font-semibold">AetherGrid (PR #550)</strong>, backed by 500+ LeetCode solutions & System Design (HLD/LLD).
             </p>
           </div>
 
           {/* Action Buttons */}
-          <div className="hero-anim-item opacity-0 flex flex-wrap items-center gap-3 pt-1">
+          <div className="hero-anim-item opacity-0 flex flex-wrap items-center gap-2.5 pt-1">
             <a
               href="#projects"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--text-color)] text-[var(--bg-color)] font-mono text-xs uppercase tracking-wider font-semibold hover:opacity-85 transition-opacity group"
@@ -235,8 +235,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRecruiterView, animTriggered }
             </button>
 
             <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[var(--border-color)] text-[var(--text-color)] font-mono text-xs uppercase tracking-wider hover:bg-[var(--pill-bg)] transition-colors group"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>GITHUB</span>
+              <ArrowUpRight className="w-3 h-3 opacity-60 group-hover:opacity-100 transition-opacity" />
+            </a>
+
+            <a
               href="#contact"
-              className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[var(--text-gray-color)] hover:text-[var(--text-color)] link-line py-1.5"
+              className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[var(--text-gray-color)] hover:text-[var(--text-color)] link-line py-1.5 ml-1"
             >
               <span>COLLABORATE</span>
               <ArrowUpRight className="w-3 h-3" />
@@ -245,14 +256,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRecruiterView, animTriggered }
         </div>
 
         {/* Right Column: High-Tech Brutalist Interactive Core */}
-        <div className="hero-designer opacity-0 scale-95 lg:col-span-5 h-[280px] sm:h-[320px] w-full relative border border-[var(--border-color)] bg-[var(--card-bg)] rounded-lg overflow-hidden flex flex-col justify-between p-3.5 shadow-sm">
+        <div className="hero-designer opacity-0 scale-95 lg:col-span-5 h-[280px] sm:h-[320px] w-full relative border border-[var(--border-color)] bg-[var(--card-bg)] rounded-xl overflow-hidden flex flex-col justify-between p-3.5 shadow-sm">
+          {/* Subtle Architectural Grid Overlay */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.05)_1px,transparent_0)] dark:bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] bg-[size:16px_16px] pointer-events-none" />
           {/* Card Header */}
           <div className="flex items-center justify-between z-10 border-b border-[var(--border-color)] pb-2.5">
             <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[var(--text-color)]">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
               <span>COMPUTATIONAL RUNTIME // THREE.JS</span>
             </div>
-            <div className="font-mono text-[10px] text-[var(--text-gray-color)] uppercase tracking-wider">
+            <div className="px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 font-mono text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold uppercase tracking-wider">
               ONLINE
             </div>
           </div>
