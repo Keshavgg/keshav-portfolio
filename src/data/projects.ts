@@ -760,7 +760,7 @@ export const projects: Project[] = [
     category: 'AI / ML Systems',
     tier: 'Working Prototype',
     featured: true,
-    featuredRank: 2,
+    featuredRank: 4,
     highlightMetric: 'Single-Call GPS Nearby API · Splitwise Engine',
     summary: 'A travel planning backend providing dual-panel AI trip assistance (Pre-Trip planning & Live In-Trip companion) alongside a single-call GPS "Explore Nearby" microservice aggregating hotels, dining, monuments, and live events.',
     problem: 'Travelers must switch between mapping apps, review portals, and booking sites to coordinate daily sightseeing, find nearby open attractions, and divide shared costs with travel companions.',
@@ -1781,5 +1781,140 @@ export const projects: Project[] = [
       statusNote: 'Live production deployment on Vercel.'
     },
     tags: ['TypeScript', 'React', 'Full-Stack', 'Vercel', 'UI/UX']
+  },
+  {
+    id: 'payledger-spring-boot',
+    slug: 'payledger-spring-boot',
+    title: 'PayLedger — Idempotent Payment & Wallet Ledger API',
+    subtitle: 'Java + Spring Boot ACID Double-Entry Ledger, Idempotency Keys & Pessimistic Locking',
+    category: 'Backend & Cloud',
+    tier: 'Completed Project',
+    featured: true,
+    featuredRank: 2,
+    highlightMetric: '5/5 JUnit 5 Integration Tests · ACID & Idempotent',
+    summary: 'Backend-only Java & Spring Boot wallet ledger microservice implementing ACID-compliant double-entry accounting, SHA-256 Idempotency-Key deduplication, deadlock-free ordered PESSIMISTIC_WRITE row locking, and sliding-window rate limiting.',
+    problem: 'Payment retries and concurrent transfers cause double-debits, balance drift, and database deadlocks unless idempotency and lock ordering are enforced atomically.',
+    solution: 'Built a Spring Boot REST service with deterministic UUID lock ordering (min -> max), SHA-256 request hashing for Idempotency-Key replay/conflict detection (409), immutable LedgerEntry audit trails, and MockMvc integration tests.',
+    architecture: {
+      overview: 'Layered Spring Boot architecture: RateLimitFilter -> REST Controllers -> Transactional LedgerService -> Spring Data JPA Repositories -> PostgreSQL/H2.',
+      diagramType: 'generic',
+      components: [
+        { name: 'LedgerService (@Transactional)', role: 'Atomic transfers, ordered pessimistic locks, double-entry ledger writes', technologies: 'Java, Spring Boot, JPA' },
+        { name: 'IdempotencyStore', role: 'SHA-256 request hash verification returning cached responses or 409 Conflict', technologies: 'SHA-256, JPA' },
+        { name: 'RateLimitFilter', role: 'Per-IP sliding-window rate limiter protecting /api/** routes with 429', technologies: 'OncePerRequestFilter' }
+      ],
+      dataFlow: [
+        '1. Client sends POST /api/v1/transfers with Idempotency-Key header.',
+        '2. RateLimitFilter checks sliding window; LedgerService verifies idempotency hash.',
+        '3. Ordered PESSIMISTIC_WRITE locks update balances and write DEBIT/CREDIT ledger entries atomically.'
+      ]
+    },
+    techBreakdown: [
+      {
+        category: 'Java & Spring Boot Backend',
+        items: [
+          { name: 'Spring Data JPA + Pessimistic Locking', purpose: 'Prevent race conditions and deadlocks', advantage: 'Strict ACID balance integrity under concurrent transfers' },
+          { name: 'JUnit 5 + MockMvc', purpose: 'End-to-end integration verification', advantage: '5/5 verified tests covering replay, 409 conflict, and 422 overdraft' }
+        ]
+      }
+    ],
+    challenges: [
+      {
+        challenge: 'Preventing Deadlocks on Simultaneous Bi-Directional Transfers',
+        context: 'Concurrent A->B and B->A transfers can deadlock if locks are acquired in request order.',
+        resolution: 'Sorted account UUIDs deterministically before acquiring PESSIMISTIC_WRITE locks.'
+      }
+    ],
+    decisions: [
+      {
+        choice: 'Immutable double-entry LedgerEntry table alongside Account balance',
+        rationale: 'Provides complete financial auditability for every debit and credit.',
+        tradeOff: 'Two extra inserts per transfer.'
+      }
+    ],
+    learnings: [
+      'Ordered row locking plus SHA-256 idempotency keys eliminate retry duplicates cleanly.'
+    ],
+    improvements: {
+      implemented: [
+        '5/5 JUnit 5 MockMvc integration tests passing',
+        'Dockerfile and Actuator health endpoints'
+      ],
+      proposed: [
+        'Kafka outbox event publishing for async settlement'
+      ]
+    },
+    links: {
+      github: 'https://github.com/Keshavgg/spring-project',
+      statusNote: 'Verified Java + Spring Boot backend with 5/5 passing JUnit 5 integration tests.'
+    },
+    tags: ['Java', 'Spring Boot', 'Spring Data JPA', 'Docker', 'JUnit 5', 'REST API']
+  },
+  {
+    id: 'shopcore-ecommerce-backend',
+    slug: 'shopcore-ecommerce-backend',
+    title: 'ShopCore — E-Commerce Order & Inventory Backend',
+    subtitle: 'Java + Spring Boot Oversell-Proof Checkout, Dynamic Catalog Search & Order Lifecycle',
+    category: 'Backend & Cloud',
+    tier: 'Completed Project',
+    featured: true,
+    featuredRank: 3,
+    highlightMetric: '3/3 JUnit 5 Tests · Oversell-Proof Row Locking',
+    summary: 'Backend-only Java & Spring Boot e-commerce microservice handling dynamic paginated SKU catalog search, oversell-proof inventory reservation using ordered pessimistic locks, and atomic order cancellation with stock restoration.',
+    problem: 'Concurrent checkouts on low-stock SKUs cause overselling and negative inventory unless row locks and transactional rollbacks are enforced.',
+    solution: 'Implemented TreeMap-ordered product locking in CommerceService, returning 422 Unprocessable Entity on insufficient stock without partial deductions, plus atomic stock restoration on order cancellation.',
+    architecture: {
+      overview: 'Spring Boot REST microservice with JPA entity locking, Jakarta validation, and global @RestControllerAdvice error mapping.',
+      diagramType: 'generic',
+      components: [
+        { name: 'CommerceService', role: 'Ordered pessimistic inventory locking, checkout, and cancellation', technologies: 'Java, Spring Boot, JPA' },
+        { name: 'Product & Order Controllers', role: 'Paginated SKU search and order lifecycle REST APIs', technologies: 'Spring Web, Jakarta Validation' }
+      ],
+      dataFlow: [
+        '1. Client searches catalog via GET /api/v1/products?category=&maxPrice=.',
+        '2. POST /api/v1/orders locks requested SKUs in sorted UUID order and deducts stock atomically.',
+        '3. POST /api/v1/orders/{id}/cancel restores reserved SKU quantities.'
+      ]
+    },
+    techBreakdown: [
+      {
+        category: 'E-Commerce Backend',
+        items: [
+          { name: 'Ordered Pessimistic Locking', purpose: 'Zero-oversell checkout under concurrency', advantage: 'Prevents negative stock and lock-order deadlocks' },
+          { name: 'JUnit 5 + MockMvc', purpose: 'Integration test suite', advantage: '3/3 tests verifying checkout, 422 oversell guard, and stock restoration' }
+        ]
+      }
+    ],
+    challenges: [
+      {
+        challenge: 'Atomic Multi-Item Cart Checkout',
+        context: 'If item 2 is out of stock, item 1 must not stay deducted.',
+        resolution: 'Single @Transactional boundary rolls back all deductions on OutOfStockException (422).'
+      }
+    ],
+    decisions: [
+      {
+        choice: 'TreeMap aggregation of duplicate cart line items before locking',
+        rationale: 'Ensures single lock acquisition per SKU in deterministic order.',
+        tradeOff: 'Slightly higher memory per request for sorting.'
+      }
+    ],
+    learnings: [
+      'Deterministic lock ordering keeps multi-SKU checkout transactions simple and deadlock-free.'
+    ],
+    improvements: {
+      implemented: [
+        '3/3 JUnit 5 MockMvc integration tests passing',
+        'Dockerfile and structured error responses'
+      ],
+      proposed: [
+        'Redis cache-aside layer for read-heavy product catalog'
+      ]
+    },
+    links: {
+      github: 'https://github.com/Keshavgg/shopcore-ecommerce-backend',
+      statusNote: 'Verified Java + Spring Boot e-commerce backend with 3/3 passing JUnit 5 integration tests.'
+    },
+    tags: ['Java', 'Spring Boot', 'Spring Data JPA', 'E-Commerce', 'Docker', 'JUnit 5']
   }
 ];
